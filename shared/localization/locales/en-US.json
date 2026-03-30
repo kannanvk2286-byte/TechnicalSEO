@@ -600,7 +600,7 @@
     "message": "Web-features"
   },
   "core/audits/baseline.js | columnStatus": {
-    "message": "Baseline Status"
+    "message": "Baseline Status (web-features {version} {date})"
   },
   "core/audits/baseline.js | description": {
     "message": "Lists web features used on the page and their Baseline status. [Learn more about Baseline](https://webstatus.dev/)."

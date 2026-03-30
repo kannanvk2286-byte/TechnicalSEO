@@ -7,6 +7,7 @@
 import data from 'web-features/data.json' with {type: 'json'};
 
 import {Audit} from './audit.js';
+import metadata from '../lib/baseline/web-features-metadata.json' with {type: 'json'};
 import * as i18n from '../lib/i18n/i18n.js';
 
 const UIStrings = {
@@ -18,8 +19,12 @@ const UIStrings = {
     '[Learn more about Baseline](https://webstatus.dev/).',
   /** Label for the column displaying the feature ID. */
   columnFeature: 'Web-features',
-  /** Label for the column displaying the feature\'s baseline status. */
-  columnStatus: 'Baseline Status',
+  /**
+   * @description Label for the column displaying the feature\'s baseline status.
+   * @example {3.21.0} version
+   * @example {2026-03-30} date
+  */
+  columnStatus: 'Baseline Status (web-features {version} {date})',
 };
 
 const str_ = i18n.createIcuMessageFn(import.meta.url, UIStrings);
@@ -121,7 +126,7 @@ class Baseline extends Audit {
       {
         key: 'displayStatus',
         valueType: 'text',
-        label: str_(UIStrings.columnStatus),
+        label: str_(UIStrings.columnStatus, {version: metadata.version, date: metadata.date}),
       },
       {
         key: 'source',
